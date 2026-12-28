@@ -28,6 +28,21 @@ CREATE TABLE IF NOT EXISTS sock_tag (
 		REFERENCES tag(tag_id)
 );
 
+-- Stock taken by orders (see inventory.go, which also creates these on databases made before them).
+CREATE TABLE IF NOT EXISTS stock_reservation (
+	reference varchar(64) NOT NULL,
+	created_at datetime NOT NULL,
+	released_at datetime NULL,
+	PRIMARY KEY(reference)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS stock_reservation_item (
+	reference varchar(64) NOT NULL,
+	sock_id varchar(40) NOT NULL,
+	quantity int NOT NULL,
+	PRIMARY KEY(reference, sock_id)
+) ENGINE=InnoDB;
+
 INSERT INTO sock VALUES ("6d62d909-f957-430e-8689-b5129c0bb75e", "Weave special", "Limited issue Weave socks.", 17.15, 33, "/catalogue/images/weave1.jpg", "/catalogue/images/weave2.jpg");
 INSERT INTO sock VALUES ("a0a4f044-b040-410d-8ead-4de0446aec7e", "Nerd leg", "For all those leg lovers out there. A perfect example of a swivel chair trained calf. Meticulously trained on a diet of sitting and Pina Coladas. Phwarr...", 7.99, 115, "/catalogue/images/bit_of_leg_1.jpeg", "/catalogue/images/bit_of_leg_2.jpeg");
 INSERT INTO sock VALUES ("808a2de1-1aaa-4c25-a9b9-6612e8f29a38", "Crossed", "A mature sock, crossed, with an air of nonchalance.",  17.32, 738, "/catalogue/images/cross_1.jpeg", "/catalogue/images/cross_2.jpeg");

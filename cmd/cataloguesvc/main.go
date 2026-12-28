@@ -132,6 +132,13 @@ func main() {
 	// HTTP router
 	router := catalogue.MakeHTTPHandler(ctx, endpoints, *images, logger, tracer)
 
+	// Stock for the orders service (stock token required).
+	inventory := catalogue.NewInventory(db, logger)
+	if err := inventory.EnsureSchema(); err != nil {
+		logger.Log("Error", "Unable to create stock tables yet, will retry on first use", "err", err)
+	}
+	catalogue.MountInventory(router, inventory, os.Getenv("STOCK_API_TOKEN"), logger)
+
 	httpMiddleware := []middleware.Interface{
 		middleware.Instrument{
 			Duration:     HTTPLatency,
